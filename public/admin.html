@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — عقارات</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;margin:24px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tabs{display:flex;gap:8px;margin-top:24px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 20px;border-radius:5px;cursor:pointer}
+.tabs button.on{background:var(--river);color:#fff;border-color:var(--river)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.prev div{position:relative}
+.prev img{width:84px;height:64px;object-fit:cover;border-radius:4px;display:block}
+.prev button{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--bad);color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer;line-height:1}
+.login{max-width:360px;margin:80px auto}
+.chk{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.chk input{width:auto}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">عقارات<small>لوحة التحكم</small></a>
+  <nav><a href="/">عرض الموقع</a><a href="#" id="logout" hidden>تسجيل الخروج</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="panel login" id="loginBox">
+    <h2 style="margin-bottom:14px">تسجيل الدخول</h2>
+    <form id="loginForm">
+      <div class="field"><label for="pw">كلمة المرور</label><input id="pw" type="password" required autofocus></div>
+      <button class="btn" type="submit">دخول</button><div class="msg err" id="loginErr"></div>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <div class="panel" id="statsBox" style="display:flex;gap:24px;flex-wrap:wrap"><span>المستخدمون: <b id="statUsers">0</b></span><span>كل الإعلانات: <b id="statTotal">0</b></span><span>بانتظار الموافقة: <b id="statPending">0</b></span><span>الاستفسارات: <b id="statInq">0</b></span></div>
+    <div class="tabs"><button class="on" data-tab="props">العقارات</button><button data-tab="inqs">الاستفسارات <span id="inqN"></span></button></div>
+
+    <section id="props">
+      <form class="panel" id="pForm">
+        <h2 id="formTitle" style="margin-bottom:14px">إضافة عقار</h2>
+        <div class="row">
+          <div class="field"><label for="title">عنوان العقار</label><input id="title" required maxlength="120"></div>
+          <div class="field"><label for="type">العرض</label><select id="type"><option>بيع</option><option>إيجار</option></select></div>
+          <div class="field"><label for="category">النوع</label><input id="category" list="cats" placeholder="شقة، بيت، أرض..."><datalist id="cats"><option>شقة</option><option>بيت</option><option>فيلا</option><option>أرض</option><option>محل</option><option>مكتب</option></datalist></div>
+          <div class="field"><label for="price">السعر</label><input id="price" type="number" min="0" required></div>
+          <div class="field"><label for="currency">العملة</label><select id="currency"><option value="USD">دولار</option><option value="IQD">دينار عراقي</option></select></div>
+          <div class="field"><label for="city">المدينة</label><input id="city" maxlength="60"></div>
+          <div class="field"><label for="area">الحي / المنطقة</label><input id="area" maxlength="60"></div>
+          <div class="field"><label for="size">المساحة (م²)</label><input id="size" type="number" min="0"></div>
+          <div class="field"><label for="rooms">الغرف</label><input id="rooms" type="number" min="0"></div>
+          <div class="field"><label for="bathrooms">الحمامات</label><input id="bathrooms" type="number" min="0"></div>
+          <div class="field"><label for="phone">هاتف التواصل</label><input id="phone" inputmode="tel" maxlength="30"></div>
+        </div>
+        <div class="field"><label for="description">الوصف</label><textarea id="description" maxlength="3000"></textarea></div>
+        <div class="field"><label for="files">الصور</label><input id="files" type="file" accept="image/*" multiple>
+          <div class="prev" id="prev"></div></div>
+        <label class="chk"><input type="checkbox" id="featured"> عقار مميز (يظهر أولاً)</label>
+        <div class="acts"><button class="btn" type="submit" id="saveBtn">حفظ العقار</button><button class="btn alt" type="button" id="cancelBtn" hidden>إلغاء التعديل</button></div>
+        <div class="msg" id="pMsg"></div>
+      </form>
+      <div class="panel scroll"><table><thead><tr><th>العقار</th><th>العرض</th><th>السعر</th><th>المدينة</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="pRows"></tbody></table></div>
+    </section>
+
+    <section id="inqs" hidden>
+      <div class="panel scroll"><table><thead><tr><th>التاريخ</th><th>العقار</th><th>الاسم</th><th>الهاتف</th><th>الرسالة</th><th></th></tr></thead><tbody id="qRows"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

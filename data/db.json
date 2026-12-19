@@ -1,0 +1,59 @@
+{
+  "properties": [
+    {
+      "id": "e9286ec1",
+      "title": "شقة حديثة في المنصور",
+      "type": "بيع",
+      "category": "شقة",
+      "price": 135000,
+      "currency": "USD",
+      "city": "بغداد",
+      "area": "المنصور",
+      "size": 160,
+      "rooms": 3,
+      "bathrooms": 2,
+      "description": "شقة في الطابق الثاني، تشطيب حديث، قريبة من الأسواق والمدارس. موقف سيارة وحراسة.",
+      "images": [],
+      "phone": "07700000000",
+      "featured": true,
+      "createdAt": 1797622498636
+    },
+    {
+      "id": "0bd94ab1",
+      "title": "بيت للإيجار في الكرادة",
+      "type": "إيجار",
+      "category": "بيت",
+      "price": 1800,
+      "currency": "USD",
+      "city": "بغداد",
+      "area": "الكرادة",
+      "size": 300,
+      "rooms": 5,
+      "bathrooms": 3,
+      "description": "بيت من طابقين مع حديقة صغيرة وكراج، مناسب للعائلات أو للشركات.",
+      "images": [],
+      "phone": "07700000000",
+      "featured": false,
+      "createdAt": 1797622497636
+    },
+    {
+      "id": "e9c96143",
+      "title": "قطعة أرض سكنية",
+      "type": "بيع",
+      "category": "أرض",
+      "price": 90000000,
+      "currency": "IQD",
+      "city": "أربيل",
+      "area": "عنكاوا",
+      "size": 400,
+      "rooms": 0,
+      "bathrooms": 0,
+      "description": "أرض سكنية على شارع رئيسي، سند طابو، جميع الخدمات متوفرة.",
+      "images": [],
+      "phone": "07700000000",
+      "featured": false,
+      "createdAt": 1797622496636
+    }
+  ],
+  "inquiries": []
+}
